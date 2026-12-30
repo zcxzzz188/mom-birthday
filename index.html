@@ -1639,8 +1639,8 @@
     <div class="action-hint" id="explode-countdown">许个心愿吧，点击按钮或轻触蛋糕即可吹灭蜡烛 ✨</div>
   </div>
 
-  <!-- 粒子文字阶段提示 -->
-  <div class="text-stage-hint" id="text-stage-hint">轻触画面可切换下一句 · 拖拽可旋转星空视角</div>
+  <!-- 粒子文字阶段（已取消底部轻触切句提示） -->
+  <div class="text-stage-hint" id="text-stage-hint" style="display:none;"></div>
 
   <!-- 完整祝福语定格浮层 -->
   <div class="final-blessing-panel" id="final-blessing-panel">
@@ -4833,19 +4833,13 @@ meteor.grantWish();
       setPhase("gacha");
     });
 
-    // 画布轻触交互：蛋糕成型后轻触即可吹灭蜡烛；文字阶段单击可切换下一句（拖拽视角不误触）
+    // 画布轻触交互：蛋糕成型后轻触即可吹灭蜡烛（拖拽视角不误触；文字阶段自动播放不再单击切句）
     glCanvas.addEventListener("click", e => {
       const moved = Math.hypot(e.clientX - (cam.downX || 0), e.clientY - (cam.downY || 0));
       if (moved > 10) return;
 
       if (state.phase === "cake" && !state.candlesBlown && state.phaseTime > 3.8) {
         blowOutCandles();
-      } else if (state.phase === "text" && state.phaseTime > 0.6) {
-        if (state.textIndex + 1 < BLESSING_SCENES.length) {
-          setPhase("text", { textIndex: state.textIndex + 1, gentleScatter: true });
-        } else {
-          setPhase("final");
-        }
       }
     });
 
